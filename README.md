@@ -1209,6 +1209,17 @@ This is a record about a new software engineering student, documenting his 100 d
 
 ---
 
+## Day96 - 11-30
+
+- [P3143](https://www.luogu.com.cn/problem/P3143) [USACO16OPEN] Diamond Collector S
+
+- 知识点：排序、双向滑动窗口、前缀后缀最优值、最优分组
+- 文件：`dp/p3143Diamond Collector.cpp`
+- 易错点：本题先排序钻石，再用单柜区间满足最大尺寸减最小尺寸不超过 `k`。前向扫描对右端 `i` 缩左端 `l`，前缀数组取当前点之前的最大区间长度；后向扫描对左端 `i` 缩右端 `r`，后缀数组取当前位置之后的最大区间长度。枚举分隔点时固定第一柜为 `[0,i]`、第二柜为 `[i+1,n-1]`，用 `ans1[i]+ans2[i+1]` 更新答案；注意分界处不重叠且差分限制只在柜内生效。
+- 状态：已完成
+
+---
+
 ## 知识体系
 
 ### 数据结构
