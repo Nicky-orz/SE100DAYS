@@ -109,6 +109,8 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day95 | 11-29 | 1 | 二分答案、贪心、浮点整数化 | 已完成 |
 | Day96 | 11-30 | 1 | 排序、双向滑动窗口、最优分组 | 已完成 |
 | Day97 | 12-01 | 1 | 插入排序、稳定排序、动态排名 | 已完成 |
+| Day98 | 12-02 | 5 | CPL OJ 作业 | 已完成 |
+| Day99 | 12-03 | 3 | CPL OJ 作业 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1233,6 +1235,24 @@ This is a record about a new software engineering student, documenting his 100 d
 
 ---
 
+## Day98 - 12-02
+
+- 知识点：dp思想、链表、floyd判环
+- 文件：`oj_pratice/10-struct/boom.c`、`oj_pratice/11-linked-list/cycle-detect.c`、`oj_pratice/11-linked-list/prior-queue.c`、`oj_pratice/11-linked-list/route.c`、`oj_pratice/11-linked-list/set.c`
+- 易错点：链表实现中二级指针的使用，NULL的判断，当前指针和next指针的修改
+- 状态：已完成
+
+---
+
+## Day99 - 12-03
+
+- 知识点：链表、栈
+- 文件：`oj_pratice/11-linked-list/flower.c`、`oj_pratice/11-linked-list/keyboard.c`、`oj_pratice/11-linked-list/zuma.c`
+- 易错点：链表倒置操作，频繁头尾操作时链表设立哨兵
+- 状态：已完成
+
+---
+
 ## 知识体系
 
 ### 数据结构
@@ -1469,6 +1489,40 @@ map可以用来实现并查集，哈希表，只是代价是时间复杂度从O(
 - Bellman–Ford / SPFA：反复松弛所有边（SPFA 用队列只处理被更新的点）求单源最短路，能处理负权并判负环，最坏 O(NM)
 - Dijkstra：贪心每次取当前距离最小的未确定点并永久确定，只适用于非负权单源最短路，堆优化后 O(Mlog N) (贪心原理：绕路会增加距离)
 
+#### floyd判环和找入口
+- 
+    ```c
+        int c1 = 1, c2 = 1;
+        while (c2 > 0 && c2 <= n && list[c2] != 0) {
+            c1 = list[c1];
+            c2 = list[list[c2]];
+            if (c1 == c2) {
+                c1 = 1;
+                while (c1 != c2) {
+                    c1 = list[c1];
+                    c2 = list[c2];
+                }
+                if (c1 <= n) printf("%s", name[c1]);
+                else printf("-1");
+                return 0;
+            }
+        }
+    ```
+- 为什么能找到入口？
+
+- 头节点到环入口距离为 a
+- 环入口到第一次相遇点距离为 b
+- 环长为 L
+
+- 第一次相遇时：slow 走了 a + b, fast 走了 a + b + kL，可能在环里多绕了 k 圈，得到：
+```text
+    2(a + b) = a + b + kL
+    a + b = kL
+    a = kL - b
+    a = (k - 1)L + (L - b)
+```
+
+从相遇点继续走到环入口的距离是 L - b，所以从头节点走 a 步，和从相遇点走 L - b 步，会同时到达环入口
 #### 欧拉路径Hierholzer
 - 沿未走过的边不断 DFS，走到死路(成环/成完整路径)时回溯并把节点加入路径，最后逆序输出，就得到欧拉路径或欧拉回路
 - 为什么能这样做：死路说明成环/完整路径，那么回溯把环/完整路径打开，看看有没有新没走过的环能加进来(核心：多加一个环不影响连通性)
