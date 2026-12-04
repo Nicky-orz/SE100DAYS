@@ -111,6 +111,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day97 | 12-01 | 1 | 插入排序、稳定排序、动态排名 | 已完成 |
 | Day98 | 12-02 | 5 | CPL OJ 作业 | 已完成 |
 | Day99 | 12-03 | 3 | CPL OJ 作业 | 已完成 |
+| Day100 | 12-04 | 1 | 单调栈、贪心计数 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1248,7 +1249,20 @@ This is a record about a new software engineering student, documenting his 100 d
 
 - 知识点：链表、栈
 - 文件：`oj_pratice/11-linked-list/flower.c`、`oj_pratice/11-linked-list/keyboard.c`、`oj_pratice/11-linked-list/zuma.c`
-- 易错点：链表倒置操作，频繁头尾操作时链表设立哨兵
+- 易错点：链表倒置操作，频繁头尾操作时链表设立哨兵，提前保存节点的pre和nxt以方便操作，free必须放在最后，带head和tail的链表在修改时要持续维护，strlen(s)调用时复杂度高，提前设置变量保存，新节点指针初始化，复制粘贴记得仔细修改
+- 状态：已完成
+
+---
+
+## Day100 - 12-04
+
+### 一百天了！虽然这个仓库叫SE100DAYS,但是过了一百天还是会继续做题的
+
+- [P3467](https://www.luogu.com.cn/problem/P3467) [POI 2008] PLA-Postering
+
+- 知识点：单调栈、贪心、海报数量统计
+- 文件：`linealist/p3467PLA-Postering.cpp`
+- 易错点：按建筑高度从左到右扫描，单调栈维护尚可延伸的海报高度；遇到更低高度先弹出所有更高层，只有栈空或当前高度高于栈顶时才需新开一张并计数，相等高度复用已有海报。每个高度最多入栈、出栈一次；输入的宽度虽需读取，但连续墙面的海报数只由高度变化决定。
 - 状态：已完成
 
 ---
