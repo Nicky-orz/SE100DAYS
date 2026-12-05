@@ -112,6 +112,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day98 | 12-02 | 5 | CPL OJ 作业 | 已完成 |
 | Day99 | 12-03 | 3 | CPL OJ 作业 | 已完成 |
 | Day100 | 12-04 | 1 | 单调栈、贪心计数 | 已完成 |
+| Day101 | 12-05 | 1 | RMQ、稀疏表 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1263,6 +1264,17 @@ This is a record about a new software engineering student, documenting his 100 d
 - 知识点：单调栈、贪心、海报数量统计
 - 文件：`linealist/p3467PLA-Postering.cpp`
 - 易错点：按建筑高度从左到右扫描，单调栈维护尚可延伸的海报高度；遇到更低高度先弹出所有更高层，只有栈空或当前高度高于栈顶时才需新开一张并计数，相等高度复用已有海报。每个高度最多入栈、出栈一次；输入的宽度虽需读取，但连续墙面的海报数只由高度变化决定。
+- 状态：已完成
+
+---
+
+## Day101 - 12-05
+
+- [P2880](https://www.luogu.com.cn/problem/P2880) [USACO07JAN] Balanced Lineup G
+
+- 知识点：RMQ、稀疏表、区间最值
+- 文件：`sparsetable/p2880BalancedLineupG.cpp`
+- 易错点：稀疏表第 0 层为原数组，长度为区间端点差加一；查询先由区间长度取最高幂，再分别取左端和右端长度相同的重叠两段，最大值用双段的最大值、最小值用双段的最小值，答案为二者之差。输入询问是 1-based，代码先减一转为数组下标；建表遍历区间末端不得越过 `n`。1.建表时j + (1 << i) - 1 < n;2.查询时b - (1 << s) + 1;都因为这里的st表是从第二个下标开始计数，左闭右开
 - 状态：已完成
 
 ---
