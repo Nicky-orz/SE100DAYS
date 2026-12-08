@@ -114,6 +114,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day100 | 12-04 | 1 | 单调栈、贪心计数 | 已完成 |
 | Day101 | 12-05 | 1 | RMQ、稀疏表 | 已完成 |
 | Day102 | 12-07 | 1 | 最大空矩形、枚举边界 | 已完成 |
+| Day103 | 12-08 | 1 | 前缀和、单调队列、长度约束最大子段和 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1291,6 +1292,17 @@ This is a record about a new software engineering student, documenting his 100 d
 
 ---
 
+## Day103 - 12-08
+
+- [P1714](https://www.luogu.com.cn/problem/P1714) 切蛋糕
+
+- 知识点：前缀和、单调队列、长度约束最大子段和
+- 文件：`prefixsum/p1714CuttingCake.cpp`
+- 易错点：切蛋糕求长度不超过 `m` 的最大连续和，用 `add[i]-add[j]` 表示子段和并在合法左端 `j∈[i-m,i-1]` 中取最小前缀；每轮先用 `add[i-1]` 维护递增单调队列，再剔除小于 `i-m` 的队首，最后更新 `ans`，`>=` 弹尾可去掉重复前缀；全为负数时不能允许空子段。Key:将区间求和转化成求区间最小前缀和问题
+- 状态：已完成
+
+---
+
 ## 知识体系
 
 ### 数据结构
@@ -1333,6 +1345,7 @@ This is a record about a new software engineering student, documenting his 100 d
 
 | 变体 | 作用 |
 | --- | --- |
+|单调栈|找最近的最大/最小值|
 
 #### 队列
 - 先进先出
@@ -1340,6 +1353,7 @@ This is a record about a new software engineering student, documenting his 100 d
 
 | 变体 | 作用 |
 | --- | --- |
+|单调队列|找区间最大/最小值|
 
 #### 哈希表
 - 通过哈希函数把 key 映射到桶
@@ -1462,7 +1476,7 @@ map可以用来实现并查集，哈希表，只是代价是时间复杂度从O(
 #### 模拟
 
 #### 排序
-- 快排和归并排序的差别在：1.快排主要任务是分，归并排序主要任务是合；2.分的标准不一样
+- 快排和归并排序的差别在：1.快排主要任务是分，归并排序主要任务是合；2.分的标准不一样，快排按大小分两组，归排按位置分两组
 
 
 #### 暴力枚举

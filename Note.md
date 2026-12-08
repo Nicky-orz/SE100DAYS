@@ -274,6 +274,32 @@
     - 7.最后 void → 返回 void
 - `typedef 已有的类型  新名字;`注意新名字在"变量名该在的位置"上
 
+## Lesson11
+- 点号直接指定成员。未指定的下一项，从刚指定成员的后一个成员继续
+    ```c
+    struct A x = {.c = 5.5, .a = 'D', .b = 20};
+    struct A y = {.b = 10, 5.5};
+    struct A z = {.c = 5.5};
+    ```
+- 初始化列表要强转才能赋值
+- `offsetof` 量成员相对对象起点的位置。`_Alignof` 量这个类型要求的对齐
+- `union`所有成员共享同一块空间，按照什么类型去读，就会得到什么结果
+- :位域
+    ```c
+    struct Fields {
+        unsigned int rs : 2;
+        unsigned int rt : 2;
+        unsigned int op : 4;
+    };
+    ```
+
+## Lesson11
+- 链表要注意
+    - 头尾特判，或者建立哨兵
+    - 修改顺序，注意改后不再用
+    - `free`要特别处理，比如逐个节点遍历free而不是free头
+
+
 # Gain From deepseek
 - `#define A B`  宏定义，作用是把代码中的A替换成B
 - `memset(a,-1,sizeof(a));`  初始化C++
