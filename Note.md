@@ -19,7 +19,7 @@
 - 文件读写
     - 1.文件指针类型FILE;
     - 2.打开文件，返回指针`fopen(文件名,"r"/"w"/"a");`
-    - 3.`fread/fwrite(类型,字节数,数量,指针)`，`fprintf(指针,"格式符",变量)`
+    - 3.`fread/fwrite(变量地址,字节数,数量,指针)`，`fprintf(指针,"格式符",变量)`
     - 4.`fclose(指针)`
 - 命令行参数会返回 1.argc参数个数（包括命令）2.argv具体参数
 
@@ -299,6 +299,65 @@
     - 修改顺序，注意改后不再用
     - `free`要特别处理，比如逐个节点遍历free而不是free头
 
+## Lesson 12
+- 宏定义参数要加括号，否则只是简单替换，影响表达式
+    ```c
+    #define SQR(x) x * x
+    SQR(1 + 2)
+    // 展开后
+    1 + 2 * 1 + 2
+    ```
+- `do-while`组成完整语句
+    ```c
+    #define INC_GOOD(x, y) \
+        do { (x)++; (y)++; } while (0)
+    ```
+- #把参数转换成字符串，`printf`第一个参数可以是多个双引号组成的字符串
+    ```c
+    #define PRINT(x) \
+        printf(#x " = %d\n", (x))
+    PRINT(id1 / id2);
+    //printf("id1 / id2" " = %d\n", (id1 / id2));
+    ```
+- `##`记号拼接
+    ```c
+    #define MK_ID(n) id##n
+    int MK_ID(1) = 10;
+    //int id1 = 10;
+    ```
+- `#undef`取消定义
+- 调试信息
+    |名称|	含义|
+    |---|---|
+    |__FILE__|	源文件名|
+    |__LINE__|	源代码行号|
+    |__DATE__|	翻译日期|
+    |__TIME__|	翻译时间|
+    |__STDC__|	标准 C 实现定义为 1|
+- 条件宏定义
+    ```c
+    #define DEBUG 0
+    //main()
+    #if DEBUG //ifdef 判断已定义 #ifndef判断未定义
+        puts("trace");
+    #endif
+    //值为 0，去掉这段源码
+    ```
+- `assert`用来在调试阶段检查必须成立的条件。如果条件不成立，程序中止
+- `__VA_ARGS__`可变参数宏
+    ```c
+    #define LOG(...) \
+    fprintf(stderr, __VA_ARGS__)
+    LOG("ready\n");
+    LOG("count=%d\n", count);
+    //fprintf(stderr, "ready\n");
+    //fprintf(stderr, "count=%d\n", count);
+    ```
+- `fopen`参数:`r+/w+`在基础上写入当前位置，`a+`写入末尾
+- `fread/fwrite`二进制读写，`fscanf/fprintf`格式化读写
+- `fseek`移动到指定位置，(指针，字节，SEEK_SET)
+- `rewind`回到文件开头，(指针)
+- `fflush`可以提前写出缓冲区，`fclose` 则写出余下内容并关闭流
 
 # Gain From deepseek
 - `#define A B`  宏定义，作用是把代码中的A替换成B

@@ -115,6 +115,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day101 | 12-05 | 1 | RMQ、稀疏表 | 已完成 |
 | Day102 | 12-07 | 1 | 最大空矩形、枚举边界 | 已完成 |
 | Day103 | 12-08 | 1 | 前缀和、单调队列、长度约束最大子段和 | 已完成 |
+| Day104 | 12-09 | 1 | 双向链表、动态前缀和、最大前缀和 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1299,6 +1300,17 @@ This is a record about a new software engineering student, documenting his 100 d
 - 知识点：前缀和、单调队列、长度约束最大子段和
 - 文件：`prefixsum/p1714CuttingCake.cpp`
 - 易错点：切蛋糕求长度不超过 `m` 的最大连续和，用 `add[i]-add[j]` 表示子段和并在合法左端 `j∈[i-m,i-1]` 中取最小前缀；每轮先用 `add[i-1]` 维护递增单调队列，再剔除小于 `i-m` 的队首，最后更新 `ans`，`>=` 弹尾可去掉重复前缀；全为负数时不能允许空子段。Key:将区间求和转化成求区间最小前缀和问题
+- 状态：已完成
+
+---
+
+## Day104 - 12-09
+
+- [P2201](https://www.luogu.com.cn/problem/P2201) 数列编辑器
+
+- 知识点：双向链表、动态前缀和、最大前缀和维护
+- 文件：`linealist/p2201SequenceEditor.c`
+- 易错点：数列编辑器用双向链表维护光标，按 `sum[i]=sum[i-1]+val[i]` 和 `ans[i]=max(ans[i-1],sum[i])` 维护光标左侧前缀最大和；插入、删除后更新受影响节点，右移时再扩展前缀后处理 `Q k`。`ans[0]=INT_MIN` 排除空前缀；光标在末尾时 `upd` 仍会处理未初始化的 `tail->val`，哨兵不应参与求和。
 - 状态：已完成
 
 ---
