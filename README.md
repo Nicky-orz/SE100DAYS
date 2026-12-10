@@ -116,6 +116,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day102 | 12-07 | 1 | 最大空矩形、枚举边界 | 已完成 |
 | Day103 | 12-08 | 1 | 前缀和、单调队列、长度约束最大子段和 | 已完成 |
 | Day104 | 12-09 | 1 | 双向链表、动态前缀和、最大前缀和 | 已完成 |
+| Day105 | 12-10 | 1 | 单链表、队列维护、游玩者回队 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1311,6 +1312,17 @@ This is a record about a new software engineering student, documenting his 100 d
 - 知识点：双向链表、动态前缀和、最大前缀和维护
 - 文件：`linealist/p2201SequenceEditor.c`
 - 易错点：数列编辑器用双向链表维护光标，按 `sum[i]=sum[i-1]+val[i]` 和 `ans[i]=max(ans[i-1],sum[i])` 维护光标左侧前缀最大和；插入、删除后更新受影响节点，右移时再扩展前缀后处理 `Q k`。`ans[0]=INT_MIN` 排除空前缀；光标在末尾时 `upd` 仍会处理未初始化的 `tail->val`，哨兵不应参与求和。
+- 状态：已完成
+
+---
+
+## Day105 - 12-10
+
+- [P9518](https://www.luogu.com.cn/problem/P9518) queue
+
+- 知识点：单链表、队列维护、游玩者回队、合法性判定
+- 文件：`linealist/p9518queue.c`
+- 易错点：P9518 的核心是维护排队链表和上局游玩者，`start` 对多名上场者先从队列中删除再按原顺序插回队尾，后续再取队首作为本局参赛者；上一局的游玩者不能在 `leave` 中离开队列，空队列时要输出 `Error`。`arrive` 要先在链表中查重，成功后才插入尾部；删除时更新前驱和 `tail`，若删除的是尾节点需让尾指针回到前驱，`n=1000000` 时线性查找可能超时。1.无论单向还是双向，哨兵链表和普通链表的区别主要在初始化和判空，注意head和tail的定义即可；2.c字符串要维护末尾'\0'，简单的复制用`strcpy`
 - 状态：已完成
 
 ---
