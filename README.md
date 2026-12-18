@@ -1388,6 +1388,15 @@ This is a record about a new software engineering student, documenting his 100 d
 
 ---
 
+## Day111 - 12-18
+
+### 小测又是95分，影响不大但是像吃了苍蝇一样恶心
+
+- 知识点：双向链表增删换反
+- 文件：`oj_practice/quiz-5/list.c`
+- 易错点：在带头尾虚拟节点的双向链表分段（每段 `k` 个节点）反转中，最容易出错的有五处：第一，外层循环条件必须写 `cur != l->tail`，且每轮开始要重置 `tal = cur`，否则 `tal` 会停留在上一段旧尾节点，造成分段错位甚至多跑一轮越界；第二，遍历计数后不能仅凭 `cnt == k - 1` 判断是否足段，当恰好剩余 `k - 1` 个真实节点时，`tal` 会正好移到尾哨兵 `l->tail` 且 `cnt` 依然等于 `k - 1`，必须先加 `if (tal == l->tail) break;` 防止解引用 `l->tail->nxt` 触发崩溃；第三，反转循环内交换节点的`pre`和`nxt`；第四，反转完成后要完整重连段两端的全部 4 条边（`bef->nxt = tal`、`tal->pre = bef`、`aft->pre = cur`、`cur->nxt = aft`），不能只改外部节点指回的 2 条边
+
+
 ## 知识体系
 
 ### 数据结构
