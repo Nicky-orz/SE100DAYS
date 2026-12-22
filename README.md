@@ -400,7 +400,7 @@ This is a record about a new software engineering student, documenting his 100 d
 - [P3405](https://www.luogu.com.cn/problem/P3405) [USACO16DEC] Cities and States S
 
 - 知识点：map、set、哈希、STL、前驱后继查询
-- 文件：`set/p5266managefile.cpp`、`set/p5250woodwarehouse.cpp`、`set/p3405CitiesandStates.cpp`、`oj_pratice/test.c`
+- 文件：`set/p5266managefile.cpp`、`set/p5250woodwarehouse.cpp`、`set/p3405CitiesandStates.cpp`、`oj_practice/test.c`
 - 易错点：`map` 要在查找或删除前用 `count` 判存在；`set` 求最近木材时用 `lower_bound` 找后继，注意迭代器不能减到 `begin()` 之前以及集合为空的情况，距离相同时取较小的；城市与州名的哈希组合要以州为行、城市为列，且要排除州名与城市名完全相同的情况，最后答案除以 2
 - 状态：已完成
 
@@ -906,7 +906,7 @@ This is a record about a new software engineering student, documenting his 100 d
 ### 今天做CPL的大模拟做力竭了，不写luogu了
 
 - 知识点：雷霆大模拟
-- 文件：`oj_pratice\6-data-types\mines-2.c`、`oj_pratice\6-data-types\whac-a-mole.c`、`oj_pratice\6-data-types\redstone.c`
+- 文件：`oj_practice\6-data-types\mines-2.c`、`oj_practice\6-data-types\whac-a-mole.c`、`oj_practice\6-data-types\redstone.c`
 - 易错点：1.读写分离；2.只读工具函数；3.状态机分析
 - 状态：已完成
 
@@ -1077,7 +1077,7 @@ This is a record about a new software engineering student, documenting his 100 d
 ### CPL期中考
 
 - 知识点：四步网格模拟、贪心顺序、相邻反应、数组压缩、超立方体枚举、二维前缀和、二分答案
-- 文件：`oj_pratice/exam-1/feast.c`、`oj_pratice/exam-1/poison.c`、`oj_pratice/exam-1/tesseract.c`、`oj_pratice/exam-1/packing.c`
+- 文件：`oj_practice/exam-1/feast.c`、`oj_practice/exam-1/poison.c`、`oj_practice/exam-1/tesseract.c`、`oj_practice/exam-1/packing.c`
 - 易错点：`feast.c` 要按上、右、下、左四个阶段依次扫描，食物被某只史莱姆吃掉后立即清零，史莱姆始终留在原格，不能把一次移动误写成连续移动；`poison.c` 每轮只按从底到顶处理相邻层，参与反应的两层本轮都不能再次使用，新产物要等下一次 `BOIL`，压缩数组时反应跳过两项但只写入一项；`tesseract.c` 两个顶点成棱当且仅当四维坐标恰有一维不同，添加缺失点只统计与现有点形成的新棱并在数量相同取编号更小者；`packing.c` 固定横线和容量后按列分别累计上下区域，某列单独超容量立即判不可行，装不下下一列时在其左侧切竖线，容量可行性单调才能二分。
 - 状态：已完成
 
@@ -1253,7 +1253,7 @@ This is a record about a new software engineering student, documenting his 100 d
 ## Day98 - 12-02
 
 - 知识点：dp思想、链表、floyd判环
-- 文件：`oj_pratice/10-struct/boom.c`、`oj_pratice/11-linked-list/cycle-detect.c`、`oj_pratice/11-linked-list/prior-queue.c`、`oj_pratice/11-linked-list/route.c`、`oj_pratice/11-linked-list/set.c`
+- 文件：`oj_practice/10-struct/boom.c`、`oj_practice/11-linked-list/cycle-detect.c`、`oj_practice/11-linked-list/prior-queue.c`、`oj_practice/11-linked-list/route.c`、`oj_practice/11-linked-list/set.c`
 - 易错点：链表实现中二级指针的使用，NULL的判断，当前指针和next指针的修改
 - 状态：已完成
 
@@ -1262,7 +1262,7 @@ This is a record about a new software engineering student, documenting his 100 d
 ## Day99 - 12-03
 
 - 知识点：链表、栈
-- 文件：`oj_pratice/11-linked-list/flower.c`、`oj_pratice/11-linked-list/keyboard.c`、`oj_pratice/11-linked-list/zuma.c`
+- 文件：`oj_practice/11-linked-list/flower.c`、`oj_practice/11-linked-list/keyboard.c`、`oj_practice/11-linked-list/zuma.c`
 - 易错点：链表倒置操作，频繁头尾操作时链表设立哨兵，提前保存节点的pre和nxt以方便操作，free必须放在最后，带head和tail的链表在修改时要持续维护，strlen(s)调用时复杂度高，提前设置变量保存，新节点指针初始化，复制粘贴记得仔细修改
 - 状态：已完成
 
@@ -1399,6 +1399,7 @@ This is a record about a new software engineering student, documenting his 100 d
 - 知识点：双向链表增删换反
 - 文件：`oj_practice/quiz-5/list.c`
 - 易错点：在带头尾虚拟节点的双向链表分段（每段 `k` 个节点）反转中，最容易出错的有五处：第一，外层循环条件必须写 `cur != l->tail`，且每轮开始要重置 `tal = cur`，否则 `tal` 会停留在上一段旧尾节点，造成分段错位甚至多跑一轮越界；第二，遍历计数后不能仅凭 `cnt == k - 1` 判断是否足段，当恰好剩余 `k - 1` 个真实节点时，`tal` 会正好移到尾哨兵 `l->tail` 且 `cnt` 依然等于 `k - 1`，必须先加 `if (tal == l->tail) break;` 防止解引用 `l->tail->nxt` 触发崩溃；第三，反转循环内交换节点的`pre`和`nxt`；第四，反转完成后要完整重连段两端的全部 4 条边（`bef->nxt = tal`、`tal->pre = bef`、`aft->pre = cur`、`cur->nxt = aft`），不能只改外部节点指回的 2 条边
+- 状态：已完成
 
 ---
 
@@ -1431,7 +1432,7 @@ This is a record about a new software engineering student, documenting his 100 d
 
 - 知识点：字符串匹配、可达性 DP、最长可分解前缀、最短循环节
 - 文件：`dp/p1470LongestPrefix.cpp`、`dp/p4391RadioTransmission.cpp`
-- 易错点：P1470 要先把元素集中的连续行读到 `.` 为止，再把序列的后续各行无换行拼成一个文本串；对每个元素使用 KMP 找出文本串中所有匹配区间，再在匹配起点 `i-plen+1` 连向终点 `i+1`；可达性起点 `vis[0]=true` 后只能沿匹配边 `vis[e]=true` 前进，遇到可达位置时更新答案 `ans=i`，最后输出连续前缀的最大长度，而不是文本串中任意匹配的最远位置。P4391 的核心结论是只需构建整个字符串的前缀函数，最长公共前后缀为 `pi[n-1]`，输入串能由长度为 `n-pi[n-1]` 的原信息循环覆盖；执行时若失配就令 `j=pi[j-1]`，匹配字符才递增，最后直接输出 $n-	ext{pi}[n-1]$。
+- 易错点：P1470 要先把元素集中的连续行读到 `.` 为止，再把序列的后续各行无换行拼成一个文本串；对每个元素使用 KMP 找出文本串中所有匹配区间，再在匹配起点 `i-plen+1` 连向终点 `i+1`；可达性起点 `vis[0]=true` 后只能沿匹配边 `vis[e]=true` 前进，遇到可达位置时更新答案 `ans=i`，最后输出连续前缀的最大长度，而不是文本串中任意匹配的最远位置。P4391 的核心结论是只需构建整个字符串的前缀函数，最长公共前后缀为 `pi[n-1]`，输入串能由长度为 `n-pi[n-1]` 的原信息循环覆盖；执行时若失配就令 `j=pi[j-1]`，匹配字符才递增。
 - 状态：已完成
 
 ---
