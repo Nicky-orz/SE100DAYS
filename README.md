@@ -125,6 +125,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day111 | 12-18 | 1 | 双向链表分段反转、边界重连 | 已完成 |
 | Day112 | 12-19 | 1 | 贪心删数、单调序列、前导零处理 | 已完成 |
 | Day113 | 12-21 | 1 | KMP、最长前后缀、模式串匹配 | 已完成 |
+| Day114 | 12-22 | 2 | 字符串匹配、可达性 DP、最长前缀、最短循环节 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1419,6 +1420,18 @@ This is a record about a new software engineering student, documenting his 100 d
 - 知识点：KMP、前缀函数、最长公共前后缀、模式串匹配
 - 文件：`dp/p3375KMP.cpp`
 - 易错点：先对模式串 `p` 构建 `pi[i]`，失配时用 `j=pi[j-1]` 回退，只有 `p[i]==p[j]` 时才推进 `j`；扫描文本串时，匹配长度达到 `n` 后立即输出 `i-n+2`（洛谷位置从 1 开始），随后再用 `j=pi[j-1]` 保留后缀以继续寻找重叠匹配；最后按原模式串下标依次输出每个前缀的最长 border，不能在匹配完成后直接输出而漏掉重叠位置。
+- 状态：已完成
+
+---
+
+## Day114 - 12-22
+
+- [P1470](https://www.luogu.com.cn/problem/P1470) [IOI 1996 / USACO2.3] 最长前缀 Longest Prefix
+- [P4391](https://www.luogu.com.cn/problem/P4391) [BalticOI 2009] Radio Transmission 无线传输
+
+- 知识点：字符串匹配、可达性 DP、最长可分解前缀、最短循环节
+- 文件：`dp/p1470LongestPrefix.cpp`、`dp/p4391RadioTransmission.cpp`
+- 易错点：P1470 要先把元素集中的连续行读到 `.` 为止，再把序列的后续各行无换行拼成一个文本串；对每个元素使用 KMP 找出文本串中所有匹配区间，再在匹配起点 `i-plen+1` 连向终点 `i+1`；可达性起点 `vis[0]=true` 后只能沿匹配边 `vis[e]=true` 前进，遇到可达位置时更新答案 `ans=i`，最后输出连续前缀的最大长度，而不是文本串中任意匹配的最远位置。P4391 的核心结论是只需构建整个字符串的前缀函数，最长公共前后缀为 `pi[n-1]`，输入串能由长度为 `n-pi[n-1]` 的原信息循环覆盖；执行时若失配就令 `j=pi[j-1]`，匹配字符才递增，最后直接输出 $n-	ext{pi}[n-1]$。
 - 状态：已完成
 
 ---
