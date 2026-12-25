@@ -128,6 +128,7 @@ This is a record about a new software engineering student, documenting his 100 d
 | Day114 | 12-22 | 2 | 字符串匹配、可达性 DP、最长前缀、最短循环节 | 已完成 |
 | Day115 | 12-23 | 1 | 字符串模拟、地址校验、服务机去重 | 已完成 |
 | Day116 | 12-24 | 1 | 双向链表、连续块维护、同步删除 | 已完成 |
+| Day117 | 12-25 | 1 | 双向链表、小根堆、懒删除 | 已完成 |
 ---
 
 ## Day01 - 08-26
@@ -1457,6 +1458,17 @@ This is a record about a new software engineering student, documenting his 100 d
 - 知识点：双向链表、连续块维护、分轮删除、块合并
 - 文件：`linealist/p7912BearsFruit.c`
 - 易错点：P7912 每轮只取水果列表中每个连续块的首节点；先维护块首链表 `l2`，遍历时保存下一块节点 `t1`，再处理当前块首 `headnode`，删除前先记录或更新下一个节点 `t2`；若 `t2` 与块首类型不同，就删除原块首并从 `l2` 中删除该块首；若相同，就让块首移动到 `t2`，删除旧块首，并检查前一个块首是否因两侧合并而与新块首相同，相同则删除冗余块首；删除和指针重连必须顺序正确，避免遍历到已释放或越过尾哨兵的节点。
+- 状态：已完成
+
+---
+
+## Day117 - 12-25
+
+- [P12085](https://www.luogu.com.cn/problem/P12085) [蓝桥杯 2023 省 B] 整数删除
+
+- 知识点：双向链表、小根堆、懒删除、堆顶校验
+- 文件：`linealist/p12085NumberDeletion.c`
+- 易错点：P12085 用双向链表维护当前序列、小根堆按 `(val, idx)` 取最小且最靠前的节点；每轮先循环 `heapTop` 并用 `!nd->deleted && nd->val == top.val` 校验 `pos[top.idx]`，删除或改值时遗留的旧堆项经此懒删除过滤；取出合法堆顶后被删节点的值要加到左右邻居，只在 `!L->deleted` / `!R->deleted` 时更新并重新 `heapPush({新值, 原idx})`，最后调用 `del(nd)` 置 `deleted=1` 并摘链；头尾哨兵的 `deleted=1` 负责挡住越界，累加值需用 `long long`。
 - 状态：已完成
 
 ---
